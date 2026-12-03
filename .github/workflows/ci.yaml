@@ -6,7 +6,19 @@ on:
     paths:
       - 'src/**'
   workflow_dispatch:
-      
+    inputs:
+      traceparent:
+        description: Trace context traceparent
+        required: false
+        type: string
+      tracestate:
+        description: Trace context tracestate
+        required: false
+        type: string
+      baggage:
+        description: Trace context baggage
+        required: false
+        type: string
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -22,6 +34,7 @@ jobs:
           secrets_to_redact: '${{ github.token }}
 
             ${{ secrets.ACTIONS_GITHUB_TOKEN }}'
+          only_job: true
         env:
           OTEL_EXPORTER_OTLP_ENDPOINT: '${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}'
           OTEL_EXPORTER_OTLP_HEADERS: '${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}'
